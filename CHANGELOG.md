@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+
+
+## [1.2.2] - 2024-03-25
+
 - java 8 compatibility.
 - added namespace for gradle 8 support.
 

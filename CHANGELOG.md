@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+- bump library Gradle wrapper to 8.14.
+- bump `com.huawei.hms:appservice` to `6.16.2.300`.
+- apply `kotlin-android` only when AGP's built-in Kotlin is not available.
+- add `consumer-rules.pro` with Huawei HMS, UpdateSDK and HiAnalytics keep rules, so R8 no longer strips the update check code.
 
 
 ## [1.2.2] - 2024-03-25

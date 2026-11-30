@@ -2,15 +2,9 @@
 
 Demonstrates how to use the huawei_in_app_update plugin.
 
-## Getting Started
+## Setup
 
-This project is a starting point for a Flutter application.
+1. Add your `agconnect-services.json` by following the [Prerequisite](../README.md#prerequisite) section. Place it in `example/android/app/`.
+2. Set `applicationId` in `example/android/app/build.gradle` to the package name you registered in AppGallery Connect. The two must match.
+3. The example is signed with the debug key, so it's for local testing only. To test the update check with your own app, sign the build with your release key instead.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
-
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.

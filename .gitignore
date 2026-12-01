@@ -46,3 +46,6 @@ build/
 .project
 .classpath
 .settings
+
+# AppGallery Connect config
+example/android/app/agconnect-services.json

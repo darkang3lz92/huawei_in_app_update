@@ -5,6 +5,7 @@
 - apply `kotlin-android` only when AGP's built-in Kotlin is not available.
 - apply guard on compilerOptions for AGP 8/9.
 - add `consumer-rules.pro` with Huawei HMS, UpdateSDK and HiAnalytics keep rules, so R8 no longer strips the update check code.
+- bump `url_launcher` to `^6.1.0`.
 
 
 ## [1.2.2] - 2024-03-25

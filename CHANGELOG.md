@@ -1,4 +1,4 @@
-## [Unreleased]
+## [1.2.3] - 2026-12-01
 
 - bump library Gradle wrapper to 8.14.
 - bump `com.huawei.hms:appservice` to `6.16.2.300`.

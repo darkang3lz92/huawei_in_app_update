@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:huawei_in_app_update/huawei_in_app_update.dart';
+import 'package:huawei_in_app_update_example/logcat_viewer.dart';
 
 void main() {
   runApp(MyApp());
@@ -83,12 +84,24 @@ class _MyAppState extends State<MyApp> {
       home: Scaffold(
         appBar: AppBar(
           title: const Text('Huawei App Update Plugin'),
+          notificationPredicate: (_) => false,
         ),
-        body: Center(
-          child: ElevatedButton(
-            onPressed: () => checkForUpdate(),
-            child: Text('Check Update'),
-          ),
+        body: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: ElevatedButton(
+                  onPressed: () => checkForUpdate(),
+                  child: Text('Check Update'),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16.0),
+            Expanded(
+              flex: 2,
+              child: LogcatViewer(),
+            ),
+          ],
         ),
       ),
     );

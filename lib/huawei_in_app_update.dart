@@ -6,8 +6,9 @@ import 'package:huawei_in_app_update/src/formatter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HuaweiInAppUpdate {
-  static const MethodChannel _channel =
-      const MethodChannel('huawei_in_app_update');
+  static const MethodChannel _channel = const MethodChannel(
+    'huawei_in_app_update',
+  );
 
   static UpgradeInfo _upgradeInfo = UpgradeInfo(false);
 
@@ -72,10 +73,8 @@ class HuaweiInAppUpdate {
     await showDialog(
       context: context,
       useRootNavigator: useRootNavigator,
-      builder: (context) => UpdateDialog(
-        info: _upgradeInfo,
-        forceUpdate: force,
-      ),
+      builder: (context) =>
+          UpdateDialog(info: _upgradeInfo, forceUpdate: force),
       barrierDismissible: !force,
     );
   }
@@ -190,7 +189,8 @@ class UpgradeInfo {
   });
 
   @override
-  String toString() => 'UpgradeInfo{'
+  String toString() =>
+      'UpgradeInfo{'
       'updateAvailable: $updateAvailable, '
       'appId: $appId, '
       'appName: $appName, '
@@ -227,15 +227,12 @@ class UpdateDialog extends StatelessWidget {
   /// If this is true, dialog will not calling Navigator.pop
   final bool forceUpdate;
 
-  UpdateDialog({
-    required this.info,
-    this.forceUpdate = false,
-  });
+  UpdateDialog({required this.info, this.forceUpdate = false});
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async => forceUpdate ? false : Navigator.canPop(context),
+    return PopScope(
+      canPop: !forceUpdate,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisAlignment: MainAxisAlignment.end,
@@ -249,7 +246,9 @@ class UpdateDialog extends StatelessWidget {
               ),
               child: Material(
                 elevation: 3.0,
-                color: Theme.of(context).dialogBackgroundColor,
+                color:
+                    Theme.of(context).dialogTheme.backgroundColor ??
+                    Theme.of(context).colorScheme.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0),
                 ),
@@ -271,30 +270,17 @@ class UpdateDialog extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 20.0),
-                          _buildTextRow(
-                            'App',
-                            info.appName,
-                          ),
-                          _buildTextRow(
-                            'Version',
-                            info.versionName,
-                          ),
+                          _buildTextRow('App', info.appName),
+                          _buildTextRow('Version', info.versionName),
                           _buildTextRow(
                             'Size',
                             (info.bundleSize ?? info.size)?.formatBytes(),
                           ),
                           const SizedBox(height: 20.0),
-                          Text(
-                            'Details',
-                            style: TextStyle(
-                              fontSize: 14.0,
-                            ),
-                          ),
+                          Text('Details', style: TextStyle(fontSize: 14.0)),
                           Text(
                             info.newFeatures ?? '',
-                            style: TextStyle(
-                              fontSize: 14.0,
-                            ),
+                            style: TextStyle(fontSize: 14.0),
                           ),
                         ],
                       ),
@@ -316,11 +302,8 @@ class UpdateDialog extends StatelessWidget {
 
   Widget _buildButtons(BuildContext context) {
     final buttonStyle = ButtonStyle(
-      textStyle: MaterialStateProperty.resolveWith<TextStyle>(
-        (_) => TextStyle(
-          fontSize: 15.0,
-          fontWeight: FontWeight.w600,
-        ),
+      textStyle: WidgetStateProperty.resolveWith<TextStyle>(
+        (_) => TextStyle(fontSize: 15.0, fontWeight: FontWeight.w600),
       ),
     );
 
@@ -352,14 +335,16 @@ class UpdateDialog extends StatelessWidget {
           style: buttonStyle,
           onPressed: () async {
             if (info.appId != null && info.packageName != null) {
-              final appGalleryDeeplink =
-                  Uri.tryParse('appmarket://details?id=${info.packageName}');
+              final appGalleryDeeplink = Uri.tryParse(
+                'appmarket://details?id=${info.packageName}',
+              );
               if (appGalleryDeeplink != null &&
                   await canLaunchUrl(appGalleryDeeplink)) {
                 await launchUrl(appGalleryDeeplink);
               } else {
                 final appGalleryUrl = Uri.tryParse(
-                    'https://appgallery.huawei.com/#/app/${info.appId}');
+                  'https://appgallery.huawei.com/#/app/${info.appId}',
+                );
                 if (appGalleryUrl != null &&
                     await canLaunchUrl(appGalleryUrl)) {
                   await launchUrl(appGalleryUrl);
@@ -379,10 +364,7 @@ class UpdateDialog extends StatelessWidget {
     return IntrinsicHeight(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4.0),
-        child: Row(
-          mainAxisSize: MainAxisSize.max,
-          children: buttonsRow,
-        ),
+        child: Row(mainAxisSize: MainAxisSize.max, children: buttonsRow),
       ),
     );
   }
@@ -390,19 +372,11 @@ class UpdateDialog extends StatelessWidget {
   Widget _buildTextRow(String? title, String? description) {
     return Row(
       children: [
-        Text(
-          title ?? '',
-          style: TextStyle(
-            fontSize: 14.0,
-          ),
-        ),
+        Text(title ?? '', style: TextStyle(fontSize: 14.0)),
         const SizedBox(width: 8.0),
         Text(
           description ?? '',
-          style: TextStyle(
-            fontSize: 14.0,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontSize: 14.0, fontWeight: FontWeight.bold),
         ),
       ],
     );

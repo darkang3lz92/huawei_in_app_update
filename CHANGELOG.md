@@ -2,7 +2,7 @@
 
 ## [2.0.0] - 2026-12-02
 
-- **BREAKING CHANGE** require Flutter 3.44.0 or later.
+- **BREAKING CHANGE**: require Flutter 3.44.0 or later.
 - migrates to built-in Kotlin.
 - replace deprecated `WillPopScope`, `MaterialStateProperty` and `dialogBackgroundColor`.
 

@@ -1,3 +1,9 @@
+## [Unreleased]
+
+- **BREAKING CHANGE** require Flutter 3.44.0 or later.
+- migrates to built-in Kotlin.
+- replace deprecated `WillPopScope`, `MaterialStateProperty` and `dialogBackgroundColor`.
+
 ## [1.2.3] - 2026-12-01
 
 - bump `com.huawei.hms:appservice` to `6.16.2.300`.

@@ -33,23 +33,9 @@ android {
     }
 }
 
-// Built-in Kotlin (AGP 9) already provides the kotlin extension.
-// On AGP 8 the extension is missing, so apply the Kotlin Android plugin.
-if (project.extensions.findByName('kotlin') == null) {
-    apply plugin: 'kotlin-android'
-}
-
-if (kotlin.metaClass.respondsTo(kotlin, 'compilerOptions')) {
-    kotlin {
-        compilerOptions {
-            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-        }
-    }
-} else {
-    android {
-        kotlinOptions {
-            jvmTarget = '17'
-        }
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
